@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Christmas present for you from Santa 🎁</title>
-  <meta name="description" content="Christmas present for you from Santa" />
-  <meta property="og:title" content="Christmas present for you from Santa 🎁" />
+  <title>Merry Christmas - A wild gift has appeared! 🎁</title>
+  <meta name="description" content="Merry Christmas - A wild gift has appeared!" />
+  <meta property="og:title" content="Merry Christmas - A wild gift has appeared! 🎁" />
   <meta property="og:description" content="Tap to unwrap your special holiday surprise!" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Christmas present for you from Santa 🎁" />
+  <meta name="twitter:title" content="Merry Christmas - A wild gift has appeared! 🎁" />
   <meta name="twitter:description" content="Tap to unwrap your special holiday surprise!" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -322,6 +322,16 @@
       filter: drop-shadow(0 3px 12px rgba(255, 209, 102, 0.35));
     }
 
+    .merry {
+      margin: -4px 0 2px;
+      font-family: 'Mountains of Christmas', 'Fredoka', cursive, sans-serif;
+      font-size: clamp(1.9rem, 7vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: #ffd166;
+      text-shadow: 0 3px 14px rgba(255, 209, 102, 0.45);
+    }
+
     .subtitle {
       margin: 0;
       font-size: clamp(1rem, 3.8vw, 1.15rem);
@@ -465,8 +475,8 @@
       font-weight: 700;
       color: #fff;
       cursor: pointer;
-      background: linear-gradient(90deg, #16a34a 0%, #22c55e 35%, #ff3b5c 100%);
-      background-size: 220% auto;
+      background: linear-gradient(90deg, #16a34a 0%, #22c55e 25%, #ff3b5c 50%, #22c55e 75%, #16a34a 100%);
+      background-size: 200% auto;
       box-shadow:
         0 10px 28px rgba(22, 163, 74, 0.45),
         0 0 0 3px rgba(255, 209, 102, 0.55);
@@ -500,7 +510,7 @@
       }
 
       100% {
-        background-position: 220% center;
+        background-position: 200% center;
       }
     }
 
@@ -573,7 +583,8 @@
     <main class="card">
       <span class="badge">🎁 You Are On Naughty Santa's List</span>
       <h1>You Got a Gift!</h1>
-      <p class="subtitle">Merry Christmas! Someone wrapped a special holiday surprise just for you 🎄✨</p>
+      <p class="merry">Merry Christmas!</p>
+      <p class="subtitle">Someone wrapped a special holiday surprise just for you 🎄✨</p>
 
       <div class="gift-wrap" aria-hidden="true">
         <div class="gift-bow"></div>
