@@ -1,62 +1,647 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>You Are Invited To Project Zero</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Christmas present for you from Naughty Santa 🎁</title>
+  <meta name="description" content="Christmas present for you from Naughty Santa" />
+  <meta property="og:title" content="Christmas present for you from Naughty Santa 🎁" />
+  <meta property="og:description" content="Tap to unwrap your special holiday surprise!" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Christmas present for you from Naughty Santa 🎁" />
+  <meta name="twitter:description" content="Tap to unwrap your special holiday surprise!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mountains+of+Christmas:wght@700&display=swap"
+    rel="stylesheet" />
 
-<style>
-html, body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  background: black;
-  overflow: hidden;
-  font-family: Arial, sans-serif;
-}
+  <style>
+    :root {
+      --red: #ff3b5c;
+      --crimson: #c81d4e;
+      --green: #16a34a;
+      --pine: #0b4f3a;
+      --gold: #ffd166;
+      --amber: #ff9f1c;
+      --cyan: #38bdf8;
+      --snow: #fff9f2;
+    }
 
-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: none;
-}
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-#overlay {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: black;
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 22px;
-  text-align: center;
-  cursor: pointer;
-}
-</style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      background: #062116;
+      overflow: hidden;
+      font-family: 'Fredoka', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      background: #000;
+    }
+
+    /* Festive Overlay */
+    #overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding:
+        max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(52px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      text-align: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      overflow: hidden;
+      color: var(--snow);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(220, 38, 68, 0.62) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(255, 209, 102, 0.28) 0%, transparent 38%),
+        radial-gradient(circle at 18% 85%, rgba(22, 163, 74, 0.65) 0%, transparent 48%),
+        radial-gradient(circle at 85% 82%, rgba(200, 29, 78, 0.55) 0%, transparent 46%),
+        linear-gradient(155deg, #073b27 0%, #0b4f34 45%, #5c0f24 100%);
+    }
+
+    /* Soft floating aurora bokeh */
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: drift 9s ease-in-out infinite alternate;
+    }
+
+    .bokeh.b1 {
+      width: 280px;
+      height: 280px;
+      background: #e11d48;
+      top: -60px;
+      left: -50px;
+    }
+
+    .bokeh.b2 {
+      width: 320px;
+      height: 320px;
+      background: #16a34a;
+      bottom: -80px;
+      right: -60px;
+      animation-delay: -3s;
+    }
+
+    .bokeh.b3 {
+      width: 220px;
+      height: 220px;
+      background: #ef4444;
+      top: 45%;
+      left: 65%;
+      opacity: 0.32;
+      animation-delay: -5s;
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      100% {
+        transform: translate(28px, -24px) scale(1.12);
+      }
+    }
+
+    /* Twinkling Christmas fairy lights across the top */
+    .lights-wire {
+      position: absolute;
+      top: 0;
+      left: -2%;
+      width: 104%;
+      height: 54px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      border-top: 3px solid rgba(255, 255, 255, 0.28);
+      padding-top: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .bulb {
+      position: relative;
+      width: 14px;
+      height: 22px;
+      margin-top: 6px;
+      border-radius: 50% 50% 45% 45%;
+      background: var(--c, #ffd166);
+      box-shadow: 0 0 14px 4px var(--c, #ffd166);
+      animation: twinkle 1.6s ease-in-out infinite alternate;
+      animation-delay: var(--d, 0s);
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -7px;
+      left: 3px;
+      width: 8px;
+      height: 7px;
+      border-radius: 2px;
+      background: #222;
+    }
+
+    .bulb:nth-child(5n+1) {
+      --c: #ff4757;
+    }
+
+    .bulb:nth-child(5n+2) {
+      --c: #ffd166;
+    }
+
+    .bulb:nth-child(5n+3) {
+      --c: #2ed573;
+    }
+
+    .bulb:nth-child(5n+4) {
+      --c: #38bdf8;
+    }
+
+    .bulb:nth-child(5n+5) {
+      --c: #ff6bcb;
+    }
+
+    @keyframes twinkle {
+      0% {
+        opacity: 0.48;
+        transform: scale(0.92);
+        filter: brightness(0.85);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1.06);
+        filter: brightness(1.3);
+      }
+    }
+
+    /* Snowfall container */
+    #snow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .flake {
+      position: absolute;
+      top: -24px;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+      user-select: none;
+      animation: snowfall linear infinite;
+    }
+
+    @keyframes snowfall {
+      0% {
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+      }
+
+      100% {
+        transform: translate3d(var(--sway, 30px), 108vh, 0) rotate(360deg);
+      }
+    }
+
+    /* Main festive card */
+    .card {
+      position: relative;
+      z-index: 5;
+      width: min(92vw, 430px);
+      padding: 34px 24px 30px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(11, 79, 52, 0.58) 0%, rgba(120, 18, 42, 0.52) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(255, 224, 150, 0.38);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.48),
+        0 0 0 6px rgba(22, 163, 74, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      animation: cardPop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Candy-cane striped top accent bar */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 7px;
+      border-radius: 0 0 8px 8px;
+      background: repeating-linear-gradient(-45deg,
+          #ff3b5c 0 12px,
+          #fff9f2 12px 24px,
+          #16a34a 24px 36px,
+          #fff9f2 36px 48px);
+      box-shadow: 0 3px 10px rgba(255, 59, 92, 0.4);
+    }
+
+    @keyframes cardPop {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.92);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #3a1d00;
+      background: linear-gradient(90deg, #ffe066, #ff9f1c, #ffe066);
+      background-size: 200% auto;
+      box-shadow: 0 4px 16px rgba(255, 180, 40, 0.45);
+      animation: shimmer 3.5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 0% center;
+      }
+
+      100% {
+        background-position: 200% center;
+      }
+    }
+
+    h1 {
+      margin: 4px 0 0;
+      font-family: 'Mountains of Christmas', 'Fredoka', cursive, sans-serif;
+      font-size: clamp(2.4rem, 9vw, 3.3rem);
+      line-height: 1.04;
+      font-weight: 700;
+      background: linear-gradient(90deg, #fff9f2 0%, #ffd166 35%, #ff8fab 70%, #fff9f2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 12px rgba(255, 209, 102, 0.35));
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: clamp(1rem, 3.8vw, 1.15rem);
+      color: rgba(255, 249, 242, 0.92);
+      line-height: 1.4;
+    }
+
+    /* Bouncing wrapped gift box */
+    .gift-wrap {
+      position: relative;
+      width: 112px;
+      height: 108px;
+      margin: 12px 0 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      animation: giftBounce 2.2s ease-in-out infinite;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.4));
+    }
+
+    .gift-wrap:hover,
+    #overlay:active .gift-wrap {
+      animation-duration: 0.45s;
+    }
+
+    @keyframes giftBounce {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      15% {
+        transform: translateY(-10px) rotate(-4deg);
+      }
+
+      30% {
+        transform: translateY(-4px) rotate(4deg);
+      }
+
+      45% {
+        transform: translateY(-12px) rotate(-2deg);
+      }
+
+      60% {
+        transform: translateY(0) rotate(0deg);
+      }
+    }
+
+    .gift-bow {
+      position: relative;
+      width: 60px;
+      height: 24px;
+      margin-bottom: -4px;
+      z-index: 3;
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      width: 30px;
+      height: 24px;
+      border: 5px solid #ffd166;
+      border-radius: 50% 50% 0 50%;
+      box-shadow: inset 0 0 6px rgba(255, 159, 28, 0.6);
+    }
+
+    .gift-bow::before {
+      left: 2px;
+      transform: rotate(-18deg);
+    }
+
+    .gift-bow::after {
+      right: 2px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(18deg);
+    }
+
+    .gift-lid {
+      position: relative;
+      width: 106px;
+      height: 24px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ff4757 0%, #c81d4e 100%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      z-index: 2;
+    }
+
+    .gift-lid::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 100%;
+      background: linear-gradient(180deg, #ffe066, #ff9f1c);
+    }
+
+    .gift-box {
+      position: relative;
+      width: 92px;
+      height: 62px;
+      border-radius: 0 0 12px 12px;
+      background: linear-gradient(160deg, #ff3b5c 0%, #b5173e 100%);
+      overflow: hidden;
+    }
+
+    .gift-box::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 100%;
+      background: linear-gradient(180deg, #ffd166, #f59e0b);
+    }
+
+    .gift-box::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 100%;
+      height: 14px;
+      background: linear-gradient(90deg, #f59e0b, #ffe066, #f59e0b);
+    }
+
+    .tap-btn {
+      margin-top: 8px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: clamp(1.05rem, 4.2vw, 1.2rem);
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(90deg, #16a34a 0%, #22c55e 35%, #ff3b5c 100%);
+      background-size: 220% auto;
+      box-shadow:
+        0 10px 28px rgba(22, 163, 74, 0.45),
+        0 0 0 3px rgba(255, 209, 102, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      animation: pulseBtn 2s ease-in-out infinite, gradientMove 4s linear infinite;
+    }
+
+    #overlay:hover .tap-btn {
+      transform: scale(1.05);
+    }
+
+    #overlay:active .tap-btn {
+      transform: scale(0.96);
+    }
+
+    @keyframes pulseBtn {
+
+      0%,
+      100% {
+        box-shadow: 0 10px 28px rgba(22, 163, 74, 0.45), 0 0 0 3px rgba(255, 209, 102, 0.55);
+      }
+
+      50% {
+        box-shadow: 0 12px 36px rgba(255, 59, 92, 0.55), 0 0 0 8px rgba(255, 209, 102, 0.18);
+      }
+    }
+
+    @keyframes gradientMove {
+      0% {
+        background-position: 0% center;
+      }
+
+      100% {
+        background-position: 220% center;
+      }
+    }
+
+    .footer-icons {
+      position: absolute;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      font-size: 1.4rem;
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    @media (max-height: 640px) {
+      .card {
+        padding: 24px 20px 22px;
+        gap: 10px;
+      }
+
+      .gift-wrap {
+        transform: scale(0.84);
+        margin: 2px 0;
+      }
+
+      .footer-icons {
+        font-size: 1.15rem;
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .card {
+        padding: 28px 18px 24px;
+        border-radius: 24px;
+      }
+
+      .tap-btn {
+        padding: 13px 22px;
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div id="overlay">Tap to see what's next?</div>
+  <div id="overlay" role="button" tabindex="0" aria-label="Tap to unwrap your gift">
+    <div class="bokeh b1"></div>
+    <div class="bokeh b2"></div>
+    <div class="bokeh b3"></div>
 
-<video id="video" loop controls playsinline>
-  <source src="RickRoll.mp4" type="video/mp4" />
-</video>
+    <div class="lights-wire" id="lights" aria-hidden="true"></div>
+    <div id="snow" aria-hidden="true"></div>
 
-<script>
-const overlay = document.getElementById("overlay");
-const video = document.getElementById("video");
+    <main class="card">
+      <span class="badge">🎁 You Are On Naughty Santa's List</span>
+      <h1>You Got a Gift!</h1>
+      <p class="subtitle">Merry Christmas! Someone wrapped a special holiday surprise just for you 🎄✨</p>
 
-overlay.addEventListener("click", () => {
-  overlay.style.display = "none";
-  video.style.display = "block";
-  video.muted = false;
-  video.play();
-});
-</script>
+      <div class="gift-wrap" aria-hidden="true">
+        <div class="gift-bow"></div>
+        <div class="gift-lid"></div>
+        <div class="gift-box"></div>
+      </div>
+
+      <button class="tap-btn" type="button">🎁 Tap to unwrap your gift!</button>
+    </main>
+
+    <div class="footer-icons" aria-hidden="true">
+      <span>🎄</span><span>⛄</span><span>🎅</span><span>❄️</span><span>🔔</span>
+    </div>
+  </div>
+
+  <video id="video" loop controls playsinline preload="auto">
+    <source src="RickRoll.mp4" type="video/mp4" />
+  </video>
+
+  <script>
+    const overlay = document.getElementById("overlay");
+    const video = document.getElementById("video");
+    const lightsContainer = document.getElementById("lights");
+    const snowContainer = document.getElementById("snow");
+
+    // Build colorful twinkling string lights
+    const bulbCount = Math.max(10, Math.min(22, Math.floor(window.innerWidth / 52)));
+    for (let i = 0; i < bulbCount; i++) {
+      const bulb = document.createElement("span");
+      bulb.className = "bulb";
+      bulb.style.setProperty("--d", `${(i * 0.23) % 1.8}s`);
+      lightsContainer.appendChild(bulb);
+    }
+
+    // Build gentle falling snowflakes
+    const glyphs = ["❄", "❅", "❆", "✦", "•"];
+    const flakeCount = Math.min(42, Math.max(20, Math.floor(window.innerWidth / 28)));
+    for (let i = 0; i < flakeCount; i++) {
+      const flake = document.createElement("span");
+      flake.className = "flake";
+      flake.textContent = glyphs[i % glyphs.length];
+      const size = 10 + Math.random() * 14;
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.fontSize = `${size}px`;
+      flake.style.opacity = `${0.35 + Math.random() * 0.6}`;
+      flake.style.animationDuration = `${6 + Math.random() * 9}s`;
+      flake.style.animationDelay = `${-Math.random() * 15}s`;
+      flake.style.setProperty("--sway", `${(Math.random() - 0.5) * 90}px`);
+      snowContainer.appendChild(flake);
+    }
+
+    // Trigger the prank synchronously on tap/click (preserves mobile autoplay with sound)
+    function revealSurprise() {
+      overlay.style.display = "none";
+      video.style.display = "block";
+      video.muted = false;
+      video.play();
+    }
+
+    overlay.addEventListener("click", revealSurprise);
+    overlay.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        revealSurprise();
+      }
+    });
+  </script>
 
 </body>
+
 </html>
